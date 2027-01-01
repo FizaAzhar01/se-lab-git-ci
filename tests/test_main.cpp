@@ -20,6 +20,9 @@ int main() {
     // Email validation tests
     check("simple email valid", isValidEmail("ali@example.com"));
     check("email without @ invalid", !isValidEmail("ali.example.com"));
+    check("plus email valid", isValidEmail("ali+shop@example.com"));
+    check("subdomain email valid", isValidEmail("ali@mail.example.com"));
+    check("email with space invalid", !isValidEmail("ali khan@example.com"));
 
     // Delivery tests
     check("Karachi charge 250", deliveryCharges("Karachi", 1000) == 250);
