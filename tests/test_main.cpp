@@ -27,6 +27,8 @@ int main() {
     // Delivery tests
     check("Karachi charge 250", deliveryCharges("Karachi", 1000) == 250);
     check("free delivery over 2000", deliveryCharges("Karachi", 2500) == 0);
+    check("Lahore free delivery over 2000", deliveryCharges("Lahore", 2500) == 0);
+    check("Lahore charge 150", deliveryCharges("Lahore", 1000) == 150);
 
     // Subscription tests
     Subscription s({"Basic", 500});
