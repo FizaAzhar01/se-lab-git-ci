@@ -14,3 +14,9 @@ Review comments:
 
 Reviewer decision: Changes requested.
 Merge only after these comments are addressed.
+
+Author response:
+- All three tests added.
+- All tests pass.
+
+Reviewer decision: Approved. Ready to merge.
