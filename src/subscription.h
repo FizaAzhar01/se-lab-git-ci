@@ -30,6 +30,10 @@ public:
         plan = p;
         invoices.push_back({p.name, p.price, "Paid"});
     }
+    void startTrial() {
+        trial = true;
+        invoices.push_back({plan.name + " Trial", 0, "Trial"});
+    }
     void cancel() { active = false; }
     vector<Invoice> getInvoices() const { return invoices; }
 };
