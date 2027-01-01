@@ -33,7 +33,7 @@ int main() {
     // Subscription tests
     Subscription s({"Basic", 500});
     check("plan chosen", s.planName() == "Basic");
-    check("INTENTIONAL FAIL demo", s.planName() == "Premium");
+    check("plan name is Basic", s.planName() == "Basic");
     check("subscription active", s.isActive());
     s.changePlan({"Pro", 1200});
     check("upgrade to Pro", s.planName() == "Pro");
