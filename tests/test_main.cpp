@@ -33,10 +33,15 @@ int main() {
     // Subscription tests
     Subscription s({"Basic", 500});
     check("plan chosen", s.planName() == "Basic");
+    check("plan name is Basic", s.planName() == "Basic");
     check("subscription active", s.isActive());
     s.changePlan({"Pro", 1200});
     check("upgrade to Pro", s.planName() == "Pro");
     check("two invoices after upgrade", s.getInvoices().size() == 2);
+    Subscription t({"Basic", 500});
+    t.startTrial();
+    check("trial started", t.isTrial());
+    check("trial invoice amount 0", t.getInvoices().back().amount == 0);
     s.cancel();
     check("cancel works", !s.isActive());
 
