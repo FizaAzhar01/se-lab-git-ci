@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build project
+        run: g++ -std=c++17 -o tests/run_tests tests/test_main.cpp
+
+      - name: Run automated tests
+        run: ./tests/run_tests

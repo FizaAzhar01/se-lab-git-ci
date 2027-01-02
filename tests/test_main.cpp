@@ -27,14 +27,21 @@ int main() {
     // Delivery tests
     check("Karachi charge 250", deliveryCharges("Karachi", 1000) == 250);
     check("free delivery over 2000", deliveryCharges("Karachi", 2500) == 0);
+    check("Lahore free delivery over 2000", deliveryCharges("Lahore", 2500) == 0);
+    check("Lahore charge 150", deliveryCharges("Lahore", 1000) == 150);
 
     // Subscription tests
     Subscription s({"Basic", 500});
     check("plan chosen", s.planName() == "Basic");
+    check("plan name is Basic", s.planName() == "Basic");
     check("subscription active", s.isActive());
     s.changePlan({"Pro", 1200});
     check("upgrade to Pro", s.planName() == "Pro");
     check("two invoices after upgrade", s.getInvoices().size() == 2);
+    Subscription t({"Basic", 500});
+    t.startTrial();
+    check("trial started", t.isTrial());
+    check("trial invoice amount 0", t.getInvoices().back().amount == 0);
     s.cancel();
     check("cancel works", !s.isActive());
 
